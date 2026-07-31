@@ -26,7 +26,6 @@ export default function App() {
                 <Route path="/login" element={<LoginPage />} />
 
                 <Route
-                  path="/"
                   element={
                     <ProtectedRoute allowedRoles={['citizen', 'collector', 'admin']}>
                       <DashboardLayout />
