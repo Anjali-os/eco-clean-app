@@ -6,6 +6,7 @@ import { ThemeProvider } from './context/ThemeContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 import ToastPanel from './components/ToastPanel.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DashboardLayout from './pages/DashboardLayout.jsx';
 import CitizenDashboard from './pages/CitizenDashboard.jsx';
@@ -23,6 +24,8 @@ export default function App() {
             <HashRouter>
               <ToastPanel />
               <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/home" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
 
                 <Route
@@ -59,7 +62,6 @@ export default function App() {
                   <Route path="profile" element={<ProfilePage />} />
                 </Route>
 
-                <Route path="/" element={<Navigate to="/login" replace />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </HashRouter>

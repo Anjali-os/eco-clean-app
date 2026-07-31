@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
+import Footer from '../components/Footer.jsx';
 
 const demoAccounts = [
   { role: 'citizen', label: 'Citizen', email: 'citizen@test.com', password: 'Citizen123' },
@@ -135,6 +136,7 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
