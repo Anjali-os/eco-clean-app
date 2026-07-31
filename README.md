@@ -26,7 +26,9 @@ This project is ready to deploy as a static React app.
 1. Push the repository to GitHub or connect your Git provider.
 2. In Vercel, create a new project and import this repository.
 3. Use these settings in the Vercel dashboard:
+   - Root Directory: `.` (project root)
    - Framework Preset: `Other`
+   - Install Command: `npm install`
    - Build Command: `npm run build`
    - Output Directory: `dist`
 4. Make sure `vercel.json` is present at the project root.
