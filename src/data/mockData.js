@@ -6,7 +6,9 @@ export const mockUsers = [
         password: 'Citizen123',
         role: 'citizen',
         avatar: 'SG',
-        location: 'Connaught Place, Delhi'
+        location: 'Connaught Place, Delhi',
+        points: 320,
+        rewardsUnlocked: 2
     },
     {
         id: 'collector-1',
@@ -15,7 +17,9 @@ export const mockUsers = [
         password: 'Collector123',
         role: 'collector',
         avatar: 'RP',
-        location: 'Chanakyapuri Green Belt'
+        location: 'Chanakyapuri Green Belt',
+        points: 180,
+        rewardsUnlocked: 1
     },
     {
         id: 'admin-1',
@@ -24,7 +28,9 @@ export const mockUsers = [
         password: 'Admin123',
         role: 'admin',
         avatar: 'PD',
-        location: 'New Delhi Operations'
+        location: 'New Delhi Operations',
+        points: 410,
+        rewardsUnlocked: 3
     },
     {
         id: 'citizen-2',
@@ -33,7 +39,9 @@ export const mockUsers = [
         password: 'Aman123',
         role: 'citizen',
         avatar: 'AV',
-        location: 'Kingdom of Dreams'
+        location: 'Kingdom of Dreams',
+        points: 220,
+        rewardsUnlocked: 1
     },
     {
         id: 'collector-2',
@@ -42,7 +50,9 @@ export const mockUsers = [
         password: 'Meera123',
         role: 'collector',
         avatar: 'MI',
-        location: 'Barakhamba Road'
+        location: 'Barakhamba Road',
+        points: 160,
+        rewardsUnlocked: 0
     }
 ];
 
