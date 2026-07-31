@@ -4,6 +4,7 @@ import { ShieldCheck, Sparkles, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import Footer from '../components/Footer.jsx';
+import SiteHeader from '../components/SiteHeader.jsx';
 
 const demoAccounts = [
   { role: 'citizen', label: 'Citizen', email: 'citizen@test.com', password: 'Citizen123' },
@@ -64,8 +65,9 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(34,197,94,0.2),transparent_30%),linear-gradient(135deg,_#f5fff8_0%,_#eefbf4_100%)] px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
+      <SiteHeader />
       <div className="mx-auto max-w-6xl space-y-6">
-        <div className="flex items-center justify-between gap-4 rounded-[2rem] border border-transparent bg-white/90 p-4 shadow-[0_20px_60px_rgba(15,23,42,0.06)] backdrop-blur sm:p-6">
+        <div className="rounded-[2rem] border border-transparent bg-white/90 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] backdrop-blur sm:p-8">
           <button
             type="button"
             onClick={() => navigate('/')}

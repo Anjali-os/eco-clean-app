@@ -2,12 +2,14 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Layers, Sparkles, ShieldCheck, Truck, UserCircle2 } from 'lucide-react';
 import Footer from '../components/Footer.jsx';
+import SiteHeader from '../components/SiteHeader.jsx';
 
 export default function HomePage() {
     const navigate = useNavigate();
 
     return (
         <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.18),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(14,165,233,0.12),transparent_20%),#f8fafc] text-slate-950">
+            <SiteHeader />
             <header className="relative overflow-hidden px-4 pt-24 pb-12 lg:px-8">
                 <div className="mx-auto max-w-7xl rounded-[32px] border border-slate-200/60 bg-white/90 p-8 shadow-[0_30px_80px_rgba(15,23,42,0.12)] backdrop-blur-xl lg:p-12">
                     <div className="grid gap-10 lg:grid-cols-[0.8fr_0.6fr] lg:items-center">

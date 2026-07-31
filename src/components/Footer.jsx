@@ -39,13 +39,13 @@ export default function Footer() {
             <h3 className="text-sm uppercase tracking-[0.3em] text-slate-400">Product</h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-300">
               <li>
-                <Link to="/#features" className="transition hover:text-white">Overview</Link>
+                <a href="#features" className="transition hover:text-white">Overview</a>
               </li>
               <li>
-                <Link to="/#how-it-works" className="transition hover:text-white">Workflow</Link>
+                <a href="#how-it-works" className="transition hover:text-white">Workflow</a>
               </li>
               <li>
-                <Link to="/#role-sections" className="transition hover:text-white">Role modules</Link>
+                <a href="#role-sections" className="transition hover:text-white">Role modules</a>
               </li>
             </ul>
           </div>
