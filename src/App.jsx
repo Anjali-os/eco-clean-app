@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { DataProvider } from './context/DataContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
@@ -20,7 +20,7 @@ export default function App() {
       <ToastProvider>
         <AuthProvider>
           <DataProvider>
-            <BrowserRouter>
+            <HashRouter>
               <ToastPanel />
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
@@ -62,7 +62,7 @@ export default function App() {
                 <Route path="/" element={<Navigate to="/login" replace />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
-            </BrowserRouter>
+            </HashRouter>
           </DataProvider>
         </AuthProvider>
       </ToastProvider>
