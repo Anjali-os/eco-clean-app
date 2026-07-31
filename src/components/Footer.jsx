@@ -25,10 +25,10 @@ export default function Footer() {
             EcoClean is a premium mock municipal waste dashboard designed to help citizens, collectors, and admins collaborate on cleaner neighborhoods.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Link to="/#features" className="rounded-3xl bg-slate-900/70 px-4 py-3 text-sm text-white transition hover:bg-slate-900">
+            <Link to={{ pathname: '/home', hash: '#features' }} className="rounded-3xl bg-slate-900/70 px-4 py-3 text-sm text-white transition hover:bg-slate-900">
               Features
             </Link>
-            <Link to="/#how-it-works" className="rounded-3xl bg-slate-900/70 px-4 py-3 text-sm text-white transition hover:bg-slate-900">
+            <Link to={{ pathname: '/home', hash: '#how-it-works' }} className="rounded-3xl bg-slate-900/70 px-4 py-3 text-sm text-white transition hover:bg-slate-900">
               How it works
             </Link>
           </div>
