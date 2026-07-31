@@ -35,32 +35,37 @@ export const DataProvider = ({ children }) => {
 
     const addReport = (reportPayload) => {
         const id = createId();
-        const response = pickRandomAiResponse();
+        const fallbackResponse = pickRandomAiResponse();
         const availableCollector = collectors.find((collector) => collector.status === 'Available');
 
         const assignedCollectorId = availableCollector ? availableCollector.id : null;
         const assignedCollectorName = availableCollector ? availableCollector.name : null;
         const status = availableCollector ? 'Assigned' : 'Pending';
         const statusLabel = availableCollector ? `Assigned to ${availableCollector.name}` : 'Pending assignment';
+        const wasteType = reportPayload?.wasteType || fallbackResponse.wasteType;
+        const wasteSize = reportPayload?.wasteSize || fallbackResponse.wasteSize;
+        const priority = reportPayload?.priority || fallbackResponse.priority;
+        const recommendation = reportPayload?.aiSuggestions || reportPayload?.recommendation || fallbackResponse.recommendation;
 
         const report = {
             id,
-            title: reportPayload.title || 'New garbage report',
-            image: reportPayload.image,
-            location: reportPayload.location,
-            wasteType: response.wasteType,
-            wasteSize: response.wasteSize,
-            priority: response.priority,
-            recommendation: response.recommendation,
+            title: reportPayload?.title || 'New garbage report',
+            image: reportPayload?.image,
+            location: reportPayload?.location,
+            wasteType,
+            wasteSize,
+            priority,
+            recommendation,
             status,
             statusLabel,
             assignedCollectorId,
             assignedCollectorName,
-            reportedById: reportPayload.reportedById,
-            reportedByName: reportPayload.reportedByName,
-            notes: reportPayload.notes,
+            reportedById: reportPayload?.reportedById,
+            reportedByName: reportPayload?.reportedByName,
+            notes: reportPayload?.notes,
             timestamp: new Date().toISOString(),
-            afterImage: null
+            afterImage: null,
+            duplicateCount: 1
         };
 
         setReports((prev) => [report, ...prev]);
@@ -76,6 +81,31 @@ export const DataProvider = ({ children }) => {
         }
 
         return report;
+    };
+
+    const mergeDuplicate = (reportId) => {
+        let mergedReport = null;
+
+        setReports((prev) =>
+            prev.map((report) => {
+                if (report.id !== reportId) return report;
+
+                const nextPriorityOrder = ['Low', 'Medium', 'High', 'Critical'];
+                const currentIndex = nextPriorityOrder.indexOf(report.priority);
+                const nextPriority = currentIndex >= 0 && currentIndex < nextPriorityOrder.length - 1
+                    ? nextPriorityOrder[currentIndex + 1]
+                    : report.priority;
+
+                mergedReport = {
+                    ...report,
+                    duplicateCount: (report.duplicateCount || 1) + 1,
+                    priority: nextPriority
+                };
+                return mergedReport;
+            })
+        );
+
+        return mergedReport;
     };
 
     const assignCollector = (reportId, collectorId) => {
@@ -103,12 +133,18 @@ export const DataProvider = ({ children }) => {
         );
     };
 
-    const updateReportStatus = (reportId, nextStatus) => {
+    const updateReportStatus = (reportId, nextStatus, afterImage = null) => {
+        let completedCollectorId = null;
+
         setReports((prev) =>
             prev.map((report) => {
                 if (report.id !== reportId) return report;
 
                 const updated = { ...report, status: nextStatus };
+                if (afterImage) {
+                    updated.afterImage = afterImage;
+                }
+
                 switch (nextStatus) {
                     case 'In Progress':
                         updated.statusLabel = 'Cleanup in progress';
@@ -119,20 +155,80 @@ export const DataProvider = ({ children }) => {
                     default:
                         updated.statusLabel = report.statusLabel;
                 }
+
+                if (nextStatus === 'Completed' && report.assignedCollectorId) {
+                    completedCollectorId = report.assignedCollectorId;
+                }
+
                 return updated;
             })
         );
 
-        const report = reports.find((item) => item.id === reportId);
-        if (report?.assignedCollectorId && nextStatus === 'Completed') {
+        if (completedCollectorId) {
             setCollectors((prev) =>
                 prev.map((collector) =>
-                    collector.id === report.assignedCollectorId
+                    collector.id === completedCollectorId
                         ? { ...collector, status: 'Available', completedTasks: collector.completedTasks + 1 }
                         : collector
                 )
             );
         }
+    };
+
+    const autoAssignAllPending = () => {
+        const pendingReports = reports.filter((item) => item.status === 'Pending');
+        const assignedCollectorIds = [];
+
+        pendingReports.forEach((report) => {
+            const collector = collectors.find(
+                (item) => item.status === 'Available' && !assignedCollectorIds.includes(item.id)
+            );
+
+            if (collector) {
+                assignedCollectorIds.push(collector.id);
+            }
+        });
+
+        if (!assignedCollectorIds.length) return 0;
+
+        setReports((prev) =>
+            prev.map((report) => {
+                if (report.status !== 'Pending') return report;
+                const collector = collectors.find(
+                    (item) => item.id === assignedCollectorIds.find((id) => id === report.assignedCollectorId)
+                );
+                if (!collector) {
+                    const nextCollector = collectors.find(
+                        (item) => item.status === 'Available' && !assignedCollectorIds.includes(item.id)
+                    );
+                    if (!nextCollector) return report;
+                    return {
+                        ...report,
+                        assignedCollectorId: nextCollector.id,
+                        assignedCollectorName: nextCollector.name,
+                        status: 'Assigned',
+                        statusLabel: `Assigned to ${nextCollector.name}`
+                    };
+                }
+                return {
+                    ...report,
+                    assignedCollectorId: collector.id,
+                    assignedCollectorName: collector.name,
+                    status: 'Assigned',
+                    statusLabel: `Assigned to ${collector.name}`
+                };
+            })
+        );
+
+        setCollectors((prev) =>
+            prev.map((collector) =>
+                assignedCollectorIds.includes(collector.id)
+                    ? { ...collector, status: 'On Task' }
+                    : collector
+            )
+        );
+
+        return assignedCollectorIds.length;
     };
 
     const addAfterImage = (reportId, imageUrl) => {
@@ -183,9 +279,11 @@ export const DataProvider = ({ children }) => {
                 statusCounts,
                 openReports,
                 addReport,
+                mergeDuplicate,
                 assignCollector,
                 updateReportStatus,
-                addAfterImage
+                addAfterImage,
+                autoAssignAllPending
             }}
         >
             {children}

@@ -56,12 +56,12 @@ export default function AdminPortal({ complaints, collectors, onAssignCollector,
       c.assignedCollectorName || "Unassigned",
       c.timestamp
     ]);
-    
+
     const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `ecoclean_complaints_report_${new Date().toISOString().slice(0,10)}.csv`);
+    link.setAttribute("download", `ecoclean_complaints_report_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -69,7 +69,7 @@ export default function AdminPortal({ complaints, collectors, onAssignCollector,
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      
+
       {/* Admin Header */}
       <div className="glass-panel p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -139,7 +139,7 @@ export default function AdminPortal({ complaints, collectors, onAssignCollector,
 
       {/* Main Grid: Interactive Map & Live Feed */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
+
         {/* Left: Map Command View */}
         <div className="lg:col-span-7 glass-panel p-5 rounded-2xl space-y-4">
           <div className="flex items-center justify-between">
@@ -154,9 +154,8 @@ export default function AdminPortal({ complaints, collectors, onAssignCollector,
                 <button
                   key={f}
                   onClick={() => setFilterPriority(f)}
-                  className={`px-2.5 py-1 rounded-lg transition-all ${
-                    filterPriority === f ? 'bg-sky-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
-                  }`}
+                  className={`px-2.5 py-1 rounded-lg transition-all ${filterPriority === f ? 'bg-sky-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'
+                    }`}
                 >
                   {f}
                 </button>
@@ -200,7 +199,7 @@ export default function AdminPortal({ complaints, collectors, onAssignCollector,
 
         {/* Right: Collector Fleet & Complaint Management List */}
         <div className="lg:col-span-5 space-y-6">
-          
+
           {/* Active Collector Fleet Status */}
           <div className="glass-panel p-5 rounded-2xl space-y-3">
             <h3 className="text-sm font-bold text-white flex items-center justify-between">
@@ -216,12 +215,11 @@ export default function AdminPortal({ complaints, collectors, onAssignCollector,
                 <div key={col.id} className="bg-slate-900/80 p-3 rounded-xl border border-white/10 flex items-center justify-between text-xs">
                   <div>
                     <div className="font-semibold text-white">{col.name}</div>
-                    <div className="text-[10px] text-slate-400 font-mono">📍 {col.currentLocation.area}</div>
+                    <div className="text-[10px] text-slate-400 font-mono">📍 {col.area || col.currentLocation?.area || 'City route'}</div>
                   </div>
                   <div className="text-right">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                      col.status === 'Available' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'
-                    }`}>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${col.status === 'Available' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'
+                      }`}>
                       ● {col.status}
                     </span>
                     <div className="text-[10px] text-slate-400 font-mono mt-0.5">{col.completedTasks} Cleanups</div>

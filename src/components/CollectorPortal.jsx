@@ -26,14 +26,15 @@ const CLEANUP_PHOTO_SAMPLES = [
 ];
 
 export default function CollectorPortal({ complaints, collectors, onUpdateStatus }) {
-  // Current logged in collector profile
-  const collector = collectors[0] || {
+  const { user } = useAuth();
+  const collector = collectors.find((entry) => entry.id === user?.id) || collectors[0] || {
     id: 'col-1',
     name: 'Marcus Vance',
     phone: '+1 (555) 234-8901',
     status: 'Available',
     currentLocation: { lat: 28.6139, lng: 77.2090, area: 'Connaught Place Sector 1' }
   };
+  const collectorLocation = collector.currentLocation || { lat: 28.6139, lng: 77.2090, area: collector.area || 'Connaught Place Sector 1' };
 
   // Active assigned complaints for this collector or unassigned pending ones
   const assignedTasks = complaints.filter(
@@ -69,7 +70,7 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
         spread: 80,
         origin: { y: 0.6 }
       });
-    } catch (e) {}
+    } catch (e) { }
 
     alert('Task marked COMPLETED! Cleanup photo verified.');
     setSelectedTask(null);
@@ -77,7 +78,7 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      
+
       {/* Collector Header */}
       <div className="glass-panel p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
@@ -91,7 +92,7 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
                 ON DUTY
               </span>
             </div>
-            <p className="text-xs text-slate-400 font-mono">Unit #TRK-8802 • Area: {collector.currentLocation.area}</p>
+            <p className="text-xs text-slate-400 font-mono">Unit #TRK-8802 • Area: {collectorLocation.area}</p>
           </div>
         </div>
 
@@ -104,7 +105,7 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
+
         {/* Left Column: Assigned Tasks List */}
         <div className="lg:col-span-5 space-y-3">
           <h3 className="text-sm font-bold text-slate-300 font-mono flex items-center justify-between">
@@ -124,16 +125,14 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
                 <div
                   key={task.id}
                   onClick={() => setSelectedTask(task)}
-                  className={`glass-panel p-4 rounded-2xl cursor-pointer border transition-all ${
-                    selectedTask?.id === task.id ? 'border-amber-500 shadow-lg shadow-amber-500/10 scale-[1.01]' : 'border-white/10 hover:border-amber-500/40'
-                  }`}
+                  className={`glass-panel p-4 rounded-2xl cursor-pointer border transition-all ${selectedTask?.id === task.id ? 'border-amber-500 shadow-lg shadow-amber-500/10 scale-[1.01]' : 'border-white/10 hover:border-amber-500/40'
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-mono font-bold text-amber-400">{task.id}</span>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono ${
-                      task.priority === 'Critical' ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' :
-                      task.priority === 'High' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'bg-emerald-500/20 text-emerald-400'
-                    }`}>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono ${task.priority === 'Critical' ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' :
+                        task.priority === 'High' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' : 'bg-emerald-500/20 text-emerald-400'
+                      }`}>
                       {task.priority} Priority
                     </span>
                   </div>
@@ -143,7 +142,7 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
                     <div className="text-xs space-y-1 flex-1">
                       <div className="font-bold text-white">{task.wasteType} Waste ({task.wasteSize})</div>
                       <div className="text-slate-400 line-clamp-1">📍 {task.location.address}</div>
-                      <div className="text-[10px] text-slate-500 font-mono">Reported by: {task.reportedBy}</div>
+                      <div className="text-[10px] text-slate-500 font-mono">Reported by: {task.reportedByName || task.reportedBy || 'Community reporter'}</div>
                     </div>
                   </div>
                 </div>
@@ -156,7 +155,7 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
         <div className="lg:col-span-7 space-y-4">
           {selectedTask ? (
             <div className="glass-panel p-5 rounded-2xl space-y-4">
-              
+
               {/* Task Header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
@@ -188,12 +187,12 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
                   />
                   {/* Collector Pin */}
                   <Marker
-                    position={[collector.currentLocation.lat, collector.currentLocation.lng]}
+                    position={[collectorLocation.lat, collectorLocation.lng]}
                     icon={collectorIcon}
                   >
                     <Popup>My Truck Location ({collector.name})</Popup>
                   </Marker>
-                  
+
                   {/* Garbage Location Pin */}
                   <Marker
                     position={[selectedTask.location.lat, selectedTask.location.lng]}
@@ -205,7 +204,7 @@ export default function CollectorPortal({ complaints, collectors, onUpdateStatus
                   {/* Route Line */}
                   <Polyline
                     positions={[
-                      [collector.currentLocation.lat, collector.currentLocation.lng],
+                      [collectorLocation.lat, collectorLocation.lng],
                       [selectedTask.location.lat, selectedTask.location.lng]
                     ]}
                     color="#f59e0b"

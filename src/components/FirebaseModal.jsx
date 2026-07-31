@@ -20,7 +20,7 @@ export default function FirebaseModal({ isOpen, onClose }) {
       if (savedGemini) {
         setGeminiKey(savedGemini);
       }
-    } catch (e) {}
+    } catch (e) { }
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -49,64 +49,22 @@ export default function FirebaseModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
       <div className="max-w-md w-full glass-panel p-6 rounded-2xl space-y-4 relative border border-white/10">
-        
+
         <button onClick={onClose} className="absolute top-4 right-4 text-slate-400 hover:text-white">
           <X className="w-5 h-5" />
         </button>
 
         <div className="flex items-center gap-2 text-emerald-400 font-bold text-lg">
           <Settings className="w-5 h-5" />
-          <span>Firebase & Gemini API Configuration</span>
+          <span>Offline demo setup</span>
         </div>
 
         <p className="text-xs text-slate-400">
-          The app works out of the box with the local persistent store. You can optionally paste your live Firebase Firestore & Gemini API credentials below.
+          This build runs fully with local mock data and does not require any Firebase or API keys for deployment.
         </p>
 
-        <div className="space-y-3 pt-2">
-          
-          <div>
-            <label className="block text-xs font-mono text-slate-300 mb-1 flex items-center gap-1">
-              <Database className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Firebase API Key</span>
-            </label>
-            <input
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder="AIzaSy..."
-              className="w-full glass-input rounded-xl px-3 py-2 text-xs font-mono"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-mono text-slate-300 mb-1 flex items-center gap-1">
-              <Database className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Firebase Project ID</span>
-            </label>
-            <input
-              type="text"
-              value={projectId}
-              onChange={(e) => setProjectId(e.target.value)}
-              placeholder="ecoclean-prod-123"
-              className="w-full glass-input rounded-xl px-3 py-2 text-xs font-mono"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-mono text-slate-300 mb-1 flex items-center gap-1">
-              <Key className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Google Gemini API Key (Vision AI)</span>
-            </label>
-            <input
-              type="password"
-              value={geminiKey}
-              onChange={(e) => setGeminiKey(e.target.value)}
-              placeholder="AIzaSy... (For Gemini 1.5 Flash Vision)"
-              className="w-full glass-input rounded-xl px-3 py-2 text-xs font-mono"
-            />
-          </div>
-
+        <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/30 p-4 text-sm text-emerald-100">
+          No secrets are stored in the project. You can deploy this app directly on Vercel as-is.
         </div>
 
         <div className="pt-3 border-t border-white/10 flex justify-end gap-2">

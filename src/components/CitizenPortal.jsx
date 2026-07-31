@@ -245,7 +245,7 @@ export default function CitizenPortal({ complaints, liveComplaints, userPoints, 
                     <div className="laser-line" />
                     <div className="bg-slate-950/80 px-4 py-2 rounded-xl border border-emerald-500/50 flex items-center gap-2 text-emerald-400 font-mono text-xs shadow-lg animate-pulse">
                       <RefreshCw className="w-4 h-4 animate-spin" />
-                      <span>Gemini AI Vision Analyzing Waste Features...</span>
+                      <span>Mock AI Vision analyzing waste features...</span>
                     </div>
                   </div>
                 )}
@@ -258,7 +258,7 @@ export default function CitizenPortal({ complaints, liveComplaints, userPoints, 
                         DETECTED: {aiResult.wasteType} ({Math.round(aiResult.confidence * 100)}%)
                       </span>
                       <span className={`text-[10px] font-bold font-mono px-2 py-0.5 rounded shadow text-white ${aiResult.priority === 'Critical' ? 'bg-rose-600' :
-                          aiResult.priority === 'High' ? 'bg-amber-600' : 'bg-blue-600'
+                        aiResult.priority === 'High' ? 'bg-amber-600' : 'bg-blue-600'
                         }`}>
                         PRIORITY: {aiResult.priority}
                       </span>
@@ -339,7 +339,7 @@ export default function CitizenPortal({ complaints, liveComplaints, userPoints, 
                 className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-lg shadow-emerald-500/20 disabled:opacity-50"
               >
                 <Sparkles className="w-5 h-5 text-black" />
-                <span>{isAnalyzing ? 'Analyzing Image...' : 'Run Gemini AI Analysis'}</span>
+                <span>{isAnalyzing ? 'Analyzing Image...' : 'Run Mock Analysis'}</span>
               </button>
 
             </div>
@@ -374,7 +374,7 @@ export default function CitizenPortal({ complaints, liveComplaints, userPoints, 
                   <div className="bg-slate-900/90 p-3 rounded-xl border border-white/10">
                     <div className="text-[10px] font-mono text-slate-400">PRIORITY RATING</div>
                     <div className={`text-sm font-bold mt-0.5 ${aiResult.priority === 'Critical' ? 'text-rose-400' :
-                        aiResult.priority === 'High' ? 'text-amber-400' : 'text-emerald-400'
+                      aiResult.priority === 'High' ? 'text-amber-400' : 'text-emerald-400'
                       }`}>
                       {aiResult.priority}
                     </div>
@@ -432,7 +432,7 @@ export default function CitizenPortal({ complaints, liveComplaints, userPoints, 
                 <Sparkles className="w-12 h-12 text-emerald-400/40 animate-pulse" />
                 <h3 className="text-lg font-bold text-white">Ready for Garbage Analysis</h3>
                 <p className="text-xs max-w-xs">
-                  Upload or select a garbage photo on the left and click "Run Gemini AI Analysis" to extract waste type, size, and priority.
+                  Upload or select a garbage photo on the left and click "Run Mock Analysis" to extract waste type, size, and priority.
                 </p>
               </div>
             )}
@@ -463,9 +463,9 @@ export default function CitizenPortal({ complaints, liveComplaints, userPoints, 
                     </span>
                   </div>
                   <span className={`px-2.5 py-1 rounded-full text-xs font-bold font-mono ${item.status === 'Completed' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' :
-                      item.status === 'In Progress' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' :
-                        item.status === 'Assigned' ? 'bg-sky-500/20 text-sky-400 border border-sky-500/40' :
-                          'bg-slate-800 text-slate-300 border border-white/10'
+                    item.status === 'In Progress' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' :
+                      item.status === 'Assigned' ? 'bg-sky-500/20 text-sky-400 border border-sky-500/40' :
+                        'bg-slate-800 text-slate-300 border border-white/10'
                     }`}>
                     ● {item.status}
                   </span>
@@ -555,8 +555,8 @@ export default function CitizenPortal({ complaints, liveComplaints, userPoints, 
                 >
                   <div className="flex items-center gap-3">
                     <span className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs font-mono ${user.rank === 1 ? 'bg-amber-400 text-slate-950' :
-                        user.rank === 2 ? 'bg-slate-300 text-slate-950' :
-                          user.rank === 3 ? 'bg-amber-700 text-white' : 'bg-slate-800 text-slate-400'
+                      user.rank === 2 ? 'bg-slate-300 text-slate-950' :
+                        user.rank === 3 ? 'bg-amber-700 text-white' : 'bg-slate-800 text-slate-400'
                       }`}>
                       #{user.rank}
                     </span>

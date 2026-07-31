@@ -1,9 +1,9 @@
 /**
- * AI Service for EcoClean AI
- * Integrates Gemini Vision API & Smart Client AI Image Classifier
+ * Mock analysis service for EcoClean.
+ * The app is designed to run fully offline with local mock data.
  */
 
-// Heuristic feature extraction database for instant responsive AI analysis
+// Heuristic feature extraction database for instant responsive analysis
 const SAMPLE_PRESETS = [
   {
     keywords: ['plastic', 'bottle', 'wrapper'],
@@ -61,80 +61,15 @@ const SAMPLE_PRESETS = [
   }
 ];
 
-const detectMimeType = (imageSrc) => {
-  const match = imageSrc.match(/^data:(image\/[^;]+);base64,/);
-  return match ? match[1] : 'image/jpeg';
-};
+export const analyzeGarbageImage = async (imageSrc) => {
+  await new Promise(resolve => setTimeout(resolve, 1200));
 
-export const analyzeGarbageImage = async (imageSrc, apiKeyOverride = null) => {
-  // Check if user provided custom Gemini API Key
-  const storedKey = apiKeyOverride || localStorage.getItem('ecoclean_gemini_key');
-
-  if (storedKey) {
-    try {
-      console.log("Calling Gemini Vision API...");
-      // Extract base64 and preserve the actual MIME type for the user-uploaded image
-      const base64Match = imageSrc.match(/^data:(image\/[^;]+);base64,(.+)$/);
-      const base64Data = base64Match?.[2] ?? null;
-      const mimeType = base64Match?.[1] ?? 'image/jpeg';
-
-      if (base64Data) {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${storedKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                {
-                  text: `Analyze this garbage image for a municipal waste management app. Return strictly a JSON object with no markdown formatting containing:
-                  {
-                    "wasteType": "Plastic" | "Organic" | "Mixed" | "Glass" | "Metal" | "E-waste",
-                    "wasteSize": "Small" | "Medium" | "Large",
-                    "priority": "Low" | "Medium" | "High" | "Critical",
-                    "confidence": 0.85-0.99,
-                    "suggestions": "Detailed recommendations for collectors including recommended equipment and response timeframe",
-                    "hazardLevel": "Low" | "Medium" | "High"
-                  }`
-                },
-                {
-                  inline_data: {
-                    mime_type: mimeType,
-                    data: base64Data
-                  }
-                }
-              ]
-            }]
-          })
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (rawText) {
-            const cleanJson = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
-            const parsed = JSON.parse(cleanJson);
-            return {
-              ...parsed,
-              source: 'Gemini 1.5 Vision API'
-            };
-          }
-        }
-      }
-    } catch (err) {
-      console.warn("Gemini API call failed or fallback triggered:", err);
-    }
-  }
-
-  // Smart Heuristic Engine Fallback
-  await new Promise(resolve => setTimeout(resolve, 1600)); // Realistic AI Scanning Delay
-
-  // Deterministic analysis based on image content string hash / length
   const hash = imageSrc.length % SAMPLE_PRESETS.length;
   const match = SAMPLE_PRESETS[hash] || SAMPLE_PRESETS[0];
 
   return {
     ...match,
-    source: 'EcoClean Vision AI (Local Engine)'
+    source: 'EcoClean Mock Vision'
   };
 };
 
