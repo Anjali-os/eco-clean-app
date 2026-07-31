@@ -39,13 +39,13 @@ export default function Footer() {
             <h3 className="text-sm uppercase tracking-[0.3em] text-slate-400">Product</h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-300">
               <li>
-                <a href="#features" className="transition hover:text-white">Overview</a>
+                <Link to={{ pathname: '/home', hash: '#features' }} className="transition hover:text-white">Overview</Link>
               </li>
               <li>
-                <a href="#how-it-works" className="transition hover:text-white">Workflow</a>
+                <Link to={{ pathname: '/home', hash: '#how-it-works' }} className="transition hover:text-white">Workflow</Link>
               </li>
               <li>
-                <a href="#role-sections" className="transition hover:text-white">Role modules</a>
+                <Link to={{ pathname: '/home', hash: '#role-sections' }} className="transition hover:text-white">Role modules</Link>
               </li>
             </ul>
           </div>

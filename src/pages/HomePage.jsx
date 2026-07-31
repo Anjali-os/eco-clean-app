@@ -1,11 +1,22 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowRight, Layers, Sparkles, ShieldCheck, Truck, UserCircle2 } from 'lucide-react';
 import Footer from '../components/Footer.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 
 export default function HomePage() {
     const navigate = useNavigate();
+    const location = useLocation();
+
+    useEffect(() => {
+        if (location.hash) {
+            const id = location.hash.replace('#', '');
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    }, [location.hash]);
 
     return (
         <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.18),transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(14,165,233,0.12),transparent_20%),#f8fafc] text-slate-950">
@@ -101,51 +112,42 @@ export default function HomePage() {
                     </div>
                 </section>
 
-                <section id="how-it-works" className="mx-auto max-w-7xl rounded-[32px] border border-slate-200/60 bg-white/80 p-10 shadow-[0_30px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl">
-                    <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <section id="how-it-works" className="mx-auto max-w-7xl space-y-10">
+                    <div className="grid gap-6 rounded-[32px] border border-slate-200/60 bg-white/95 p-10 shadow-[0_30px_90px_rgba(15,23,42,0.1)] backdrop-blur-xl lg:grid-cols-[0.95fr_0.75fr]">
                         <div>
                             <p className="text-sm uppercase tracking-[0.3em] text-emerald-500">How it works</p>
-                            <h2 className="mt-3 text-3xl font-semibold text-slate-950">Get started quickly with your role workflow</h2>
+                            <h2 className="mt-3 text-3xl font-semibold text-slate-950">A premium workflow for every city role</h2>
                             <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">
-                                Review the three core role experiences and jump into the dashboard with a single click.
+                                EcoClean brings together citizen reporting, collector routing, and admin oversight into a unified mock SaaS experience built for speed, clarity, and operational confidence.
                             </p>
+                            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                                {[
+                                    { label: 'Citizen intake', value: 'Smart complaint capture' },
+                                    { label: 'Collector dispatch', value: 'Route-first assignment' },
+                                    { label: 'Admin control', value: 'Live operations status' },
+                                    { label: 'Mock-ready', value: 'No backend required' }
+                                ].map((item) => (
+                                    <div key={item.label} className="rounded-3xl border border-slate-200/70 bg-slate-50 p-5">
+                                        <p className="text-xs uppercase tracking-[0.28em] text-slate-400">{item.label}</p>
+                                        <p className="mt-3 text-xl font-semibold text-slate-950">{item.value}</p>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                        <div className="grid gap-3 sm:grid-cols-3">
+
+                        <div className="grid gap-4 sm:grid-cols-1">
                             {['Citizen', 'Collector', 'Admin'].map((role) => (
                                 <button
                                     key={role}
-                                    onClick={() => navigate(`/login`)}
-                                    className="rounded-3xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:border-emerald-300 hover:bg-emerald-50"
+                                    onClick={() => navigate('/login')}
+                                    className="rounded-[24px] border border-slate-200/70 bg-slate-950/95 px-6 py-6 text-left text-white transition hover:border-emerald-300 hover:bg-slate-900"
                                 >
-                                    {role}
+                                    <span className="text-sm uppercase tracking-[0.3em] text-emerald-300">{role}</span>
+                                    <p className="mt-3 text-xl font-semibold">Enter {role} workspace</p>
+                                    <p className="mt-2 text-sm text-slate-400">Explore role-specific tools designed for your daily workflow.</p>
                                 </button>
                             ))}
                         </div>
-                    </div>
-                    <div className="mt-10 grid gap-6 md:grid-cols-3">
-                        {[
-                            {
-                                step: '1',
-                                title: 'Choose your role',
-                                description: 'Select Citizen, Collector or Admin and sign in with demo credentials.'
-                            },
-                            {
-                                step: '2',
-                                title: 'Explore the workflow',
-                                description: 'Use the dashboard features for reporting, routing, and analytics.'
-                            },
-                            {
-                                step: '3',
-                                title: 'Monitor progress',
-                                description: 'Review live mock report status, KPIs, and collaboration tools.'
-                            }
-                        ].map((item) => (
-                            <div key={item.step} className="rounded-[28px] bg-slate-950/95 p-7 text-white shadow-2xl shadow-slate-950/10">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-emerald-500 text-slate-950 font-semibold">{item.step}</div>
-                                <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
-                                <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
-                            </div>
-                        ))}
                     </div>
                 </section>
 
@@ -154,26 +156,33 @@ export default function HomePage() {
                         {[
                             {
                                 role: 'Citizen',
-                                description: 'Report waste with smart AI analysis, preview location, and submit cleanup tickets that earn rewards.',
-                                icon: UserCircle2
+                                description: 'Submit cleanup requests, track issue status, and earn local rewards for participating in cleaner neighborhoods.',
+                                icon: UserCircle2,
+                                accent: 'from-sky-500 to-cyan-400'
                             },
                             {
                                 role: 'Collector',
-                                description: 'Manage routes in a kanban board, upload cleanup proof, and complete assigned tasks quickly.',
-                                icon: Truck
+                                description: 'See assigned routes, update task status, and confirm pickups with a streamlined collection dashboard.',
+                                icon: Truck,
+                                accent: 'from-emerald-500 to-teal-400'
                             },
                             {
                                 role: 'Admin',
-                                description: 'Monitor overall operations with charts, heatmaps, and assignment controls.',
-                                icon: Layers
+                                description: 'Monitor operational metrics, approve assignments, and keep the team aligned with mission-critical reporting.',
+                                icon: Layers,
+                                accent: 'from-violet-500 to-fuchsia-500'
                             }
                         ].map((item) => (
-                            <div key={item.role} className="glass-panel rounded-[28px] p-8 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-emerald-500/10">
-                                <div className="inline-flex h-12 w-12 items-center justify-center rounded-3xl bg-emerald-500/15 text-emerald-400">
+                            <div key={item.role} className="rounded-[28px] bg-white/95 p-8 shadow-[0_24px_80px_rgba(15,23,42,0.08)] transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-950/10">
+                                <div className={`inline-flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br ${item.accent} text-white shadow-lg shadow-slate-950/10`}>
                                     <item.icon className="h-6 w-6" />
                                 </div>
                                 <h3 className="mt-6 text-2xl font-semibold text-slate-950">{item.role}</h3>
-                                <p className="mt-3 text-sm leading-7 text-slate-600">{item.description}</p>
+                                <p className="mt-4 text-sm leading-7 text-slate-600">{item.description}</p>
+                                <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-emerald-600">
+                                    <span>Learn more</span>
+                                    <ArrowRight className="h-4 w-4" />
+                                </div>
                             </div>
                         ))}
                     </div>
